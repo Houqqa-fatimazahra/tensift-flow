@@ -1,0 +1,30 @@
+.ui-segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+}
+
+.ui-segmented__option {
+  min-width: 44px;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.ui-segmented__option:hover { color: var(--color-text); }
+
+.ui-segmented__option.is-selected {
+  background: var(--color-surface-raised);
+  color: var(--color-data);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+}

@@ -1,0 +1,83 @@
+.shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+/* Barre supérieure : verre dépoli léger, collée en haut pendant le défilement du Récit */
+.shell__bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-bar);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--bar-height);
+  padding: var(--space-3) var(--gutter);
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.shell__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Goutte lumineuse : signe de la marque */
+.shell__logo {
+  width: 18px;
+  height: 18px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--color-data);
+  box-shadow: 0 0 14px var(--color-data-glow);
+}
+
+.shell__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-md);
+  letter-spacing: -0.01em;
+}
+
+.shell__content {
+  width: 100%;
+  /* Élément de grille : sans min-width: 0, un tableau ou un bloc de code large élargirait toute la page */
+  min-width: 0;
+  /* Le rail fixe ne doit jamais masquer la fin du contenu */
+  padding-bottom: calc(var(--rail-clearance) + var(--space-5));
+}
+
+/* Lien d'évitement : visible seulement au clavier */
+.shell__skip {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: calc(var(--z-bar) + 1);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-data);
+  color: var(--color-text-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.shell__skip:focus { top: var(--space-2); }
+
+/* Petits écrans : la marque et l'état passent sur une ligne, la bascule en dessous */
+@media (max-width: 640px) {
+  .shell__bar {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand status"
+      "switch switch";
+  }
+  .shell__brand { grid-area: brand; }
+  .shell__bar > nav { grid-area: switch; justify-self: stretch; }
+  .shell__bar > .status { grid-area: status; }
+}

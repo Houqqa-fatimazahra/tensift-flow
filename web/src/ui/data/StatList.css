@@ -1,0 +1,82 @@
+.ui-stats {
+  margin: 0;
+}
+
+.ui-stats__label {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.ui-stats__value {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.ui-stats__value--data { color: var(--color-data); }
+.ui-stats__value--prediction { color: var(--color-prediction); }
+
+/* ---------- rows : libellé à gauche, valeur à droite ---------- */
+.ui-stats--rows {
+  display: grid;
+  gap: var(--space-3);
+}
+.ui-stats--rows .ui-stats__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+.ui-stats--rows .ui-stats__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.ui-stats--rows .ui-stats__label { font-size: var(--text-sm); }
+.ui-stats--rows .ui-stats__value {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  text-align: right;
+}
+
+/* ---------- grid : deux colonnes, libellé au-dessus ---------- */
+.ui-stats--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+.ui-stats--grid .ui-stats__value {
+  margin-top: 2px;
+  font-size: var(--text-md);
+}
+.ui-stats--dashed .ui-stats__item {
+  padding: var(--space-3);
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-sm);
+}
+.ui-stats--dashed .ui-stats__value { font-size: var(--text-sm); }
+
+/* ---------- tiles : tuiles encadrées, valeur mise en avant ---------- */
+.ui-stats--tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.ui-stats--tiles .ui-stats__item {
+  min-width: 104px;
+  max-width: 180px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+}
+.ui-stats--tiles .ui-stats__value {
+  margin-top: var(--space-1);
+  font-size: var(--text-lg);
+  font-weight: 400;
+}
+/* Valeur textuelle dans une tuile (« Non précisé », nom de modèle) : plus petite qu'un compteur */
+.ui-stats--tiles .ui-stats__value:not(.num) { font-size: var(--text-sm); }

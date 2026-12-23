@@ -1,0 +1,26 @@
+/* Le défilement vers une ancre s'arrête sous la barre supérieure et la barre de progression */
+.chapter {
+  scroll-margin-top: calc(var(--bar-height) + var(--progress-height));
+}
+
+.chapter + .chapter {
+  border-top: 1px solid var(--color-line);
+}
+
+.chapter__hero {
+  font-size: var(--text-hero);
+}
+
+.chapter__hero-question {
+  max-width: 28ch;
+  font-size: var(--text-xl);
+  line-height: 1.25;
+  color: var(--color-text-muted);
+}
+
+.chapter__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}

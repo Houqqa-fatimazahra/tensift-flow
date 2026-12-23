@@ -1,0 +1,110 @@
+/*
+ * Design system « hydrologie de nuit » : jetons (design tokens).
+ *
+ * Règle de sens des couleurs :
+ *   cyan   = donnée réelle
+ *   violet = prédiction
+ *   vert / ambre / corail = niveaux de décision (normal, vigilance, alerte)
+ * Aucune autre couleur n'est utilisée pour décorer.
+ *
+ * Points de rupture (utilisés dans les @media des composants) :
+ *   sm : 640px   md : 900px   lg : 1200px
+ */
+:root {
+  /* ---------- Fonds et surfaces ---------- */
+  --color-bg: #0b1220;
+  --color-surface: #131c2e;
+  --color-surface-raised: #1a2438;
+  --color-surface-glass: rgba(19, 28, 46, 0.72);
+  --color-line: rgba(138, 155, 180, 0.18);
+  --color-line-strong: rgba(138, 155, 180, 0.32);
+  --color-overlay: rgba(5, 9, 18, 0.6);
+  /* Zones en creux : inset = léger (tableaux, panneaux secondaires), sunken = marqué (code, métriques) */
+  --color-surface-inset: rgba(5, 9, 18, 0.35);
+  --color-surface-sunken: rgba(5, 9, 18, 0.55);
+  /* Ligne alternée d'un tableau */
+  --color-row-alt: rgba(138, 155, 180, 0.05);
+
+  /* ---------- Texte ---------- */
+  --color-text: #e6edf7;
+  --color-text-muted: #8a9bb4;
+  --color-text-on-accent: #0b1220;
+
+  /* ---------- Sens des données ---------- */
+  --color-data: #38d6f5;
+  --color-data-strong: #6fe3fa;
+  --color-data-glow: rgba(56, 214, 245, 0.45);
+  /* Halo très léger derrière une zone de données (fond de page, scène 3D) */
+  --color-data-wash: rgba(56, 214, 245, 0.07);
+  --color-prediction: #9b8cff;
+
+  /* ---------- Niveaux de vigilance ---------- */
+  --color-normal: #34d399;
+  --color-watch: #f5b544;
+  --color-alert: #ff6b6b;
+
+  /* ---------- Typographie ---------- */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --text-hero: clamp(2.25rem, 1.4rem + 4vw, 4.5rem);
+
+  /* ---------- Espacements (pas de 4 / 8 px) ---------- */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  /* ---------- Formes ---------- */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Ombres discrètes : la profondeur vient surtout des surfaces et des lignes */
+  --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.5);
+  --glow-data: 0 0 24px var(--color-data-glow);
+
+  /* ---------- Mise en page ---------- */
+  --content-max: 1200px;
+  --content-narrow: 820px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --bar-height: 64px;
+  --rail-height: 48px;
+  --progress-height: 28px;
+  /* Espace réservé en bas de page pour que le rail ne masque jamais le contenu */
+  --rail-clearance: calc(var(--rail-height) + 2 * var(--space-4));
+
+  /* ---------- Mouvement ---------- */
+  /* Court pour l'interface, plus long seulement pour raconter un concept */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-base: 400ms;
+  --dur-story: 900ms;
+
+  /* ---------- Superpositions ---------- */
+  --z-bar: 10;
+  --z-overlay: 40;
+  --z-drawer: 50;
+}
+
+/* Accessibilité : mouvements réduits au minimum */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-story: 0ms;
+  }
+}

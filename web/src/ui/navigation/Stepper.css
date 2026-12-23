@@ -1,0 +1,68 @@
+.ui-stepper {
+  display: grid;
+  grid-template-columns: repeat(var(--stepper-count, 5), minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-stepper__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+
+.ui-stepper__item:hover { color: var(--color-text); border-color: var(--color-line-strong); }
+
+.ui-stepper__number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  font-size: 11px;
+}
+
+.ui-stepper__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-stepper__item.is-done { color: var(--color-text); }
+.ui-stepper__item.is-done .ui-stepper__number {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-data) 25%, transparent);
+  color: var(--color-data);
+}
+
+.ui-stepper__item.is-current {
+  color: var(--color-text);
+  border-color: var(--color-data);
+  background: color-mix(in srgb, var(--color-data) 10%, transparent);
+}
+.ui-stepper__item.is-current .ui-stepper__number {
+  border-color: var(--color-data);
+  background: var(--color-data);
+  color: var(--color-text-on-accent);
+}
+
+/* Petits écrans : seuls les numéros restent, le titre de l'étape s'affiche dessous */
+@media (max-width: 760px) {
+  .ui-stepper__label { display: none; }
+  .ui-stepper__item { justify-content: center; }
+}

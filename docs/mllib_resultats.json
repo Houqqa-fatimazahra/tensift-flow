@@ -1,0 +1,232 @@
+{
+ "horizon_jours": 1,
+ "modele": {
+  "type": "LinearRegression (Spark MLlib)",
+  "parametres": {
+   "regParam": 0.01,
+   "elasticNetParam": 0.0,
+   "standardization": true,
+   "fitIntercept": true,
+   "solver": "normal",
+   "maxIter": 100
+  },
+  "cible_apprise": "cible_variation_pts",
+  "cible_evaluee": "cible_taux_pct"
+ },
+ "decoupage": {
+  "methode": "temporel : 75 % des premiers jours pour l'entraînement, lignes dont la date cible tombe dans la période de test retirées (purge)",
+  "entrainement": {
+   "du": "2026-08-08",
+   "au": "2026-10-30",
+   "jours": 84,
+   "lignes": 420
+  },
+  "test": {
+   "du": "2026-11-01",
+   "au": "2026-11-29",
+   "jours": 29,
+   "lignes": 145
+  }
+ },
+ "features": [
+  "taux_pct",
+  "variation_1j_pts",
+  "variation_3j_pts",
+  "variation_7j_pts",
+  "ecart_moyenne_7j_pts",
+  "saison_sin",
+  "saison_cos",
+  "barrage=abou-el-abbass-sebti",
+  "barrage=lalla-takerkoust",
+  "barrage=moulay-abderrahmane",
+  "barrage=sidi-mohamed-ben-slimane-el-jazouli"
+ ],
+ "coefficients": {
+  "taux_pct": -0.027936063260542425,
+  "variation_1j_pts": 0.7848807523542901,
+  "variation_3j_pts": -0.008960384140225326,
+  "variation_7j_pts": 0.01188941212058635,
+  "ecart_moyenne_7j_pts": -0.05465242683739076,
+  "saison_sin": 0.2601005596173704,
+  "saison_cos": -0.1153018617460198,
+  "barrage=abou-el-abbass-sebti": 0.05740593243110435,
+  "barrage=lalla-takerkoust": -0.44916017937240843,
+  "barrage=moulay-abderrahmane": 0.022944681479581282,
+  "barrage=sidi-mohamed-ben-slimane-el-jazouli": -0.309521666154322
+ },
+ "intercept": 2.468561465711873,
+ "metriques_test": {
+  "modele": {
+   "mae": 0.4990718972602267,
+   "rmse": 1.2115198474049305,
+   "r2_taux": 0.9782817107493745,
+   "r2_variation": 0.1646279799249789
+  },
+  "reference_naive": {
+   "mae": 0.5624746240904844,
+   "rmse": 1.3514092999246303,
+   "r2_taux": 0.9729767018462778,
+   "r2_variation": -0.039423819586265285
+  },
+  "gain_rmse_pct": 10.351375599346667,
+  "par_barrage": {
+   "abou-el-abbass-sebti": {
+    "modele": {
+     "mae": 0.3019532100238506,
+     "rmse": 0.43312066836520174,
+     "r2_taux": 0.9761340550795569,
+     "r2_variation": -0.8324519116680884
+    },
+    "reference_naive": {
+     "mae": 0.2711451605444485,
+     "rmse": 0.4193955782461027,
+     "r2_taux": 0.9776226573796477,
+     "r2_variation": -0.7181554888946275
+    }
+   },
+   "lalla-takerkoust": {
+    "modele": {
+     "mae": 0.6381355935195184,
+     "rmse": 1.0254019302991007,
+     "r2_taux": 0.989202944968792,
+     "r2_variation": 0.6704796336422401
+    },
+    "reference_naive": {
+     "mae": 0.9219829282525203,
+     "rmse": 1.9036903292596743,
+     "r2_taux": 0.9627857165667851,
+     "r2_variation": -0.13576010080616774
+    }
+   },
+   "moulay-abderrahmane": {
+    "modele": {
+     "mae": 0.26791972816993614,
+     "rmse": 0.7966095676366598,
+     "r2_taux": 0.8685362430714664,
+     "r2_variation": -0.15550392641799626
+    },
+    "reference_naive": {
+     "mae": 0.22306527699025577,
+     "rmse": 0.7528776685523286,
+     "r2_taux": 0.8825741171774828,
+     "r2_variation": -0.03211768653682934
+    }
+   },
+   "sidi-mohamed-ben-slimane-el-jazouli": {
+    "modele": {
+     "mae": 0.6247538307869683,
+     "rmse": 2.0033438217027744,
+     "r2_taux": 0.6276119993588983,
+     "r2_variation": -0.6358405950825954
+    },
+    "reference_naive": {
+     "mae": 0.39945096501302574,
+     "rmse": 1.5771438473251116,
+     "r2_taux": 0.769204515059317,
+     "r2_variation": -0.0138474461523026
+    }
+   },
+   "yacoub-el-mansour": {
+    "modele": {
+     "mae": 0.6625971238008597,
+     "rmse": 1.204942239299936,
+     "r2_taux": 0.8462540739361142,
+     "r2_variation": 0.3611253112424042
+    },
+    "reference_naive": {
+     "mae": 0.9967287896521717,
+     "rmse": 1.5091051851625408,
+     "r2_taux": 0.758837275480239,
+     "r2_variation": -0.002125809196885653
+    }
+   }
+  }
+ },
+ "metriques_entrainement": {
+  "modele": {
+   "mae": 0.1477399391316246,
+   "rmse": 0.38606543986640585,
+   "r2_taux": 0.9976709137383044,
+   "r2_variation": 0.5473128040949103
+  },
+  "reference_naive": {
+   "mae": 0.26681019186707816,
+   "rmse": 0.5874831405088151,
+   "r2_taux": 0.9946067005060538,
+   "r2_variation": -0.048255560450293
+  },
+  "gain_rmse_pct": 34.284847811626186,
+  "par_barrage": {
+   "abou-el-abbass-sebti": {
+    "modele": {
+     "mae": 0.11627044400077512,
+     "rmse": 0.3820389411426871,
+     "r2_taux": 0.984803232952965,
+     "r2_variation": -0.32840635661866235
+    },
+    "reference_naive": {
+     "mae": 0.16763522574877077,
+     "rmse": 0.3472379977971802,
+     "r2_taux": 0.9874457599799621,
+     "r2_variation": -0.09741316646612441
+    }
+   },
+   "lalla-takerkoust": {
+    "modele": {
+     "mae": 0.27313095891997524,
+     "rmse": 0.504594769031021,
+     "r2_taux": 0.9926594557234882,
+     "r2_variation": 0.658604467051572
+    },
+    "reference_naive": {
+     "mae": 0.6074192762504459,
+     "rmse": 0.9023722123274082,
+     "r2_taux": 0.9765245351409473,
+     "r2_variation": -0.09180171590449215
+    }
+   },
+   "moulay-abderrahmane": {
+    "modele": {
+     "mae": 0.09421856697893816,
+     "rmse": 0.29676542559236446,
+     "r2_taux": 0.9644891371547375,
+     "r2_variation": -0.42377413082346793
+    },
+    "reference_naive": {
+     "mae": 0.13192308623737622,
+     "rmse": 0.25889540317398857,
+     "r2_taux": 0.9729739050134176,
+     "r2_variation": -0.08358546698076741
+    }
+   },
+   "sidi-mohamed-ben-slimane-el-jazouli": {
+    "modele": {
+     "mae": 0.039272046236697514,
+     "rmse": 0.09008753489665543,
+     "r2_taux": 0.999108066293126,
+     "r2_variation": -0.22453634638618203
+    },
+    "reference_naive": {
+     "mae": 0.13336041158949352,
+     "rmse": 0.1453414971832935,
+     "r2_taux": 0.997678426546005,
+     "r2_variation": -2.1872896531578925
+    }
+   },
+   "yacoub-el-mansour": {
+    "modele": {
+     "mae": 0.21580767952173693,
+     "rmse": 0.49847517896334514,
+     "r2_taux": 0.9917671589561337,
+     "r2_variation": 0.6436980803656502
+    },
+    "reference_naive": {
+     "mae": 0.2937129595093043,
+     "rmse": 0.8382609287253837,
+     "r2_taux": 0.9767179561529561,
+     "r2_variation": -0.007603192083151189
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+  "lignes": 610,
+  "periode": {
+    "debut": "2026-08-01",
+    "fin": "2026-11-30"
+  },
+  "statuts": {
+    "valide": 604,
+    "a_verifier": 6,
+    "rejete": 0
+  },
+  "anomalies": {
+    "reserve:nombre_stocke_en_texte": 5,
+    "taux:nombre_stocke_en_texte": 5,
+    "taux_publie_incoherent": 1,
+    "valeur_stockee_en_texte": 5
+  },
+  "regles": [
+    {
+      "code": "barrage_inconnu",
+      "statut": "rejete",
+      "description": "identifiant absent du référentiel des barrages",
+      "lignes": 0
+    },
+    {
+      "code": "reserve_absente",
+      "statut": "rejete",
+      "description": "réserve vide, illisible ou formule sans valeur",
+      "lignes": 0
+    },
+    {
+      "code": "reserve_negative",
+      "statut": "rejete",
+      "description": "réserve strictement négative",
+      "lignes": 0
+    },
+    {
+      "code": "capacite_absente",
+      "statut": "rejete",
+      "description": "capacité normale absente ou nulle : taux impossible à calculer",
+      "lignes": 0
+    },
+    {
+      "code": "doublon_contradictoire",
+      "statut": "rejete",
+      "description": "plusieurs relevés pour (date, barrage) avec des valeurs différentes",
+      "lignes": 0
+    },
+    {
+      "code": "doublon_identique",
+      "statut": "rejete",
+      "description": "copie d'un relevé déjà présent ; la première occurrence est conservée",
+      "lignes": 0
+    },
+    {
+      "code": "doublon_conserve",
+      "statut": "a_verifier",
+      "description": "première occurrence d'un relevé présent plusieurs fois à l'identique",
+      "lignes": 0
+    },
+    {
+      "code": "capacite_differente_du_referentiel",
+      "statut": "a_verifier",
+      "description": "capacité du fichier différente du référentiel",
+      "lignes": 0
+    },
+    {
+      "code": "reserve_superieure_capacite",
+      "statut": "a_verifier",
+      "description": "réserve au-dessus de la capacité normale (taux > 100 %)",
+      "lignes": 0
+    },
+    {
+      "code": "taux_publie_absent",
+      "statut": "a_verifier",
+      "description": "taux publié vide ou illisible ; le taux recalculé reste disponible",
+      "lignes": 0
+    },
+    {
+      "code": "taux_publie_incoherent",
+      "statut": "a_verifier",
+      "description": "écart entre taux publié et recalculé > 0.005 point",
+      "lignes": 1
+    },
+    {
+      "code": "valeur_stockee_en_texte",
+      "statut": "a_verifier",
+      "description": "nombre publié sous forme de texte, converti par le lecteur",
+      "lignes": 5
+    }
+  ],
+  "jours_sans_releve_utilisable": {}
+}

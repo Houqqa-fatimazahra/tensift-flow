@@ -1,0 +1,109 @@
+/* Rail fixé en bas de l'écran : le pipeline reste visible dans les deux modes */
+.rail {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  z-index: var(--z-bar);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: calc(100% - 2 * var(--space-4));
+  height: var(--rail-height);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-glass);
+  border: 1px solid var(--color-line);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-raised);
+}
+
+.rail__flag { flex: none; }
+
+.rail__steps {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rail__steps::-webkit-scrollbar { display: none; }
+
+.rail__item {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+/* Trait entre deux étapes : un canal où passe la donnée */
+.rail__link {
+  width: 18px;
+  height: 1px;
+  background: var(--color-line-strong);
+}
+
+.rail__step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 34px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.rail__step:hover {
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+}
+
+.rail__dot {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  transition: background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+/* Récit : étape du chapitre en cours */
+.rail__step.is-active {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-data) 14%, transparent);
+}
+.rail__step.is-active .rail__dot {
+  border-color: var(--color-data);
+  background: var(--color-data);
+  box-shadow: 0 0 10px var(--color-data-glow);
+}
+
+/* Console : états des étapes */
+.rail__step.status-done .rail__dot { border-color: var(--color-data); background: var(--color-data); }
+.rail__step.status-active .rail__dot {
+  border-color: var(--color-data);
+  background: var(--color-data);
+  animation: rail-pulse 1.4s var(--ease) infinite;
+}
+.rail__step.status-paused .rail__dot { border-color: var(--color-watch); background: var(--color-watch); }
+
+@keyframes rail-pulse {
+  50% { box-shadow: 0 0 14px var(--color-data-glow); opacity: 0.6; }
+}
+
+/* Petits écrans : seuls les voyants restent, sauf l'étape active qui garde son nom */
+@media (max-width: 760px) {
+  .rail { gap: var(--space-2); padding: 0 var(--space-2); }
+  .rail__link { width: 8px; }
+  .rail__step { padding: 0 var(--space-2); }
+  .rail__step:not(.is-active) .rail__label { display: none; }
+}

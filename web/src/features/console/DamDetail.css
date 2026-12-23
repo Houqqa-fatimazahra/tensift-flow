@@ -1,0 +1,5 @@
+.dam-detail__actions {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.dam-detail__actions li + li { margin-top: var(--space-1); }

@@ -1,0 +1,54 @@
+.micro-batch__phases {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+}
+
+.micro-batch__phase {
+  flex: 1;
+  padding: var(--space-2) var(--space-1);
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.micro-batch__phase + .micro-batch__phase { border-left: 1px solid var(--color-line); }
+
+.micro-batch__phase.is-done {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-data) 12%, transparent);
+}
+
+.micro-batch__phase.is-active {
+  color: var(--color-text-on-accent);
+  background: var(--color-data);
+  font-weight: 600;
+}
+
+.micro-batch__progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.micro-batch__progress {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+/* scaleX plutôt que width : animation fluide sans recalcul de mise en page */
+.micro-batch__progress-fill {
+  display: block;
+  height: 100%;
+  background: var(--color-data);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease);
+}

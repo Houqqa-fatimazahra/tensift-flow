@@ -1,0 +1,15 @@
+.feature-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-data);
+}
+
+.feature-name--target {
+  color: var(--color-prediction);
+}
+
+.feature-spark {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,96 @@
+.ui-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+}
+
+.ui-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+  backdrop-filter: blur(2px);
+  animation: ui-drawer-fade var(--dur-base) var(--ease);
+}
+
+/* Ordinateur : panneau à droite, pleine hauteur */
+.ui-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(440px, 100%);
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-line);
+  box-shadow: var(--shadow-overlay);
+  outline: none;
+  animation: ui-drawer-slide-x var(--dur-base) var(--ease);
+}
+.ui-drawer__panel--lg { width: min(640px, 100%); }
+
+.ui-drawer__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.ui-drawer__title {
+  font-size: var(--text-lg);
+}
+
+.ui-drawer__subtitle {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.ui-drawer__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+
+.ui-drawer__body {
+  flex: 1;
+  overflow: auto;
+  padding: var(--space-5);
+}
+
+.ui-drawer__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+/* Mobile : feuille qui monte depuis le bas */
+@media (max-width: 640px) {
+  .ui-drawer__panel,
+  .ui-drawer__panel--lg {
+    top: auto;
+    left: 0;
+    width: 100%;
+    max-height: 88dvh;
+    border-left: 0;
+    border-top: 1px solid var(--color-line);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    animation-name: ui-drawer-slide-y;
+  }
+}
+
+@keyframes ui-drawer-fade {
+  from { opacity: 0; }
+}
+@keyframes ui-drawer-slide-x {
+  from { transform: translateX(24px); opacity: 0; }
+}
+@keyframes ui-drawer-slide-y {
+  from { transform: translateY(24px); opacity: 0; }
+}

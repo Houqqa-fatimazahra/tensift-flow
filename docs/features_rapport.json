@@ -1,0 +1,32 @@
+{
+ "horizon_jours": 1,
+ "cible": "cible_taux_pct",
+ "features": [
+  "taux_pct",
+  "variation_1j_pts",
+  "variation_3j_pts",
+  "variation_7j_pts",
+  "ecart_moyenne_7j_pts",
+  "saison_sin",
+  "saison_cos",
+  "barrage=abou-el-abbass-sebti",
+  "barrage=lalla-takerkoust",
+  "barrage=moulay-abderrahmane",
+  "barrage=sidi-mohamed-ben-slimane-el-jazouli"
+ ],
+ "lignes_table_propre": 610,
+ "lignes_rejetees_exclues": 0,
+ "lignes_non_rejetees": 610,
+ "lignes_exploitables": 570,
+ "exclues_sans_historique_7j": 35,
+ "exclues_sans_cible": 5,
+ "premier_jour_exploitable": "2026-08-08",
+ "dernier_jour_exploitable": "2026-11-29",
+ "exploitables_par_barrage": {
+  "abou-el-abbass-sebti": 114,
+  "lalla-takerkoust": 114,
+  "moulay-abderrahmane": 114,
+  "sidi-mohamed-ben-slimane-el-jazouli": 114,
+  "yacoub-el-mansour": 114
+ }
+}

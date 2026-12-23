@@ -1,0 +1,34 @@
+.status {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+.status--up .status__dot {
+  background: var(--color-normal);
+  box-shadow: 0 0 8px var(--color-normal);
+}
+
+.status--down .status__dot { background: var(--color-alert); }
+
+.status--pending .status__dot { animation: status-pulse 1.2s var(--ease) infinite; }
+
+@keyframes status-pulse {
+  50% { opacity: 0.3; }
+}
+
+/* Petits écrans : on garde le voyant, on masque le texte */
+@media (max-width: 420px) {
+  .status__label { display: none; }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "tensift-flow-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/streamMachine.test.mjs tests/sqlTransforms.test.mjs tests/mllib.test.mjs tests/decision.test.mjs tests/dataLayer.test.mjs tests/integration.test.mjs tests/scenes3d.test.mjs tests/realData.test.mjs",
+    "test:api": "node --test tests/realApi.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

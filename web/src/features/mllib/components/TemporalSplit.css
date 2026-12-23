@@ -1,0 +1,64 @@
+.ml-split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ml-split__bar {
+  display: flex;
+  gap: 3px;
+  height: 28px;
+}
+
+/* Les largeurs glissent quand on change la part d'entraînement */
+.ml-split__train,
+.ml-split__test {
+  flex-basis: 0;
+  border-radius: var(--radius-sm);
+  transition: flex-grow var(--dur-base) var(--ease);
+}
+
+.ml-split__train { background: color-mix(in srgb, var(--color-data) 65%, transparent); }
+
+.ml-split__test {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, var(--color-prediction) 35%, transparent) 0 6px,
+    color-mix(in srgb, var(--color-prediction) 15%, transparent) 6px 12px
+  );
+  border: 1px dashed var(--color-prediction);
+}
+
+.ml-split__axis {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.ml-split__legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+.ml-split__period {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line);
+  border-left-width: 3px;
+  font-size: var(--text-sm);
+}
+
+.ml-split__period.is-train { border-left-color: var(--color-data); }
+.ml-split__period.is-test { border-left-color: var(--color-prediction); }
+.ml-split__period.is-cutoff { border-left-color: var(--color-text-muted); }
+
+.ml-split__name {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}

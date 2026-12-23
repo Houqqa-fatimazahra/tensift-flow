@@ -1,0 +1,59 @@
+.scene-viewport {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 90% at 50% 0%, var(--color-data-wash), transparent 60%),
+    var(--color-bg);
+  overflow: hidden;
+}
+
+.scene-viewport__canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 320px;
+  max-height: 70vh;
+  cursor: grab;
+  /* Au doigt : le glissement vertical fait défiler la page, l'horizontal fait tourner la scène */
+  touch-action: pan-y;
+}
+.scene-viewport__canvas:active { cursor: grabbing; }
+.scene-viewport__canvas:focus-visible {
+  outline: 2px solid var(--color-data);
+  outline-offset: -2px;
+}
+
+.scene-viewport__controls {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(8px);
+}
+
+.scene-viewport__hint {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 640px) {
+  .scene-viewport__canvas { aspect-ratio: 1 / 1; min-height: 0; }
+  /* Sur petit écran, les commandes passent sous la scène pour ne rien masquer */
+  .scene-viewport__controls {
+    position: static;
+    justify-content: flex-end;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+    border-radius: 0;
+    backdrop-filter: none;
+  }
+}

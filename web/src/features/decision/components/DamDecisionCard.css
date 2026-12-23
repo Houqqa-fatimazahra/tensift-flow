@@ -1,0 +1,21 @@
+.dam-decision__reco {
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-inset);
+}
+
+.dam-decision__reco-title {
+  font-weight: 600;
+}
+
+.dam-decision__reco ul {
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: var(--text-sm);
+}
+.dam-decision__reco li + li { margin-top: var(--space-1); }
+
+.dam-decision__reco-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}

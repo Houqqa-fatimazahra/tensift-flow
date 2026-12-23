@@ -1,0 +1,25 @@
+.ml-step__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.ml-step__title { font-size: var(--text-lg); }
+
+.ml-step__summary {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.ml-step__points {
+  margin: var(--space-3) 0 0;
+  padding-left: 1.1em;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.ml-step__points li + li { margin-top: var(--space-1); }
+
+@media (max-width: 900px) {
+  .ml-step__intro { grid-template-columns: 1fr; }
+}

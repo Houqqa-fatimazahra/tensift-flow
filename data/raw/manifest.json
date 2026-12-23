@@ -1,0 +1,50 @@
+{
+  "source": "https://data.gov.ma/data/fr/dataset/situation-journaliere-des-barrages-dans-le-bassin-du-tensift",
+  "licence": "ODbL",
+  "fichiers": [
+    {
+      "fichier": "data_barrages_tensift_aout_2026.xlsx",
+      "titre": "data_barrages_tensift_aout_2026.xlsx",
+      "annee": 2026,
+      "mois": 8,
+      "url": "https://data.gov.ma/data/dataset/0aff0dd1-3c7e-4e14-9cbf-18782902a6e4/resource/0b69e96f-6c95-40ff-8c91-3721984b2613/download/data_barrages_tensift_aout_2026.xlsx",
+      "octets": 14178,
+      "sha256": "818c761003cc96ba0bf0fd3da076089f956020ac09905de97b2dbefef54358d7",
+      "telecharge_le": "2026-12-20T18:31:56+00:00",
+      "last_modified": "Tue, 06 Oct 2026 14:32:39 GMT"
+    },
+    {
+      "fichier": "data_barrages_tensift_sept_2026.xlsx",
+      "titre": "Data_Barrages_Tensift_Sept_2026.xlsx",
+      "annee": 2026,
+      "mois": 9,
+      "url": "https://data.gov.ma/data/dataset/0aff0dd1-3c7e-4e14-9cbf-18782902a6e4/resource/57580e59-8b9c-4bde-bf9f-2a25107bbf6e/download/data_barrages_tensift_sept_2026.xlsx",
+      "octets": 1984212,
+      "sha256": "54195396f6358913416770b8dc2e90f1976d806186e50a96c75ca7fd6721eb46",
+      "telecharge_le": "2026-12-20T18:32:06+00:00",
+      "last_modified": "Fri, 02 Oct 2026 11:23:49 GMT"
+    },
+    {
+      "fichier": "data_barrages_tensift_oct_2026.xlsx",
+      "titre": "Data_Barrages_Tensift_Oct_2026.xlsx",
+      "annee": 2026,
+      "mois": 10,
+      "url": "https://data.gov.ma/data/dataset/0aff0dd1-3c7e-4e14-9cbf-18782902a6e4/resource/aae7d44c-6170-45cf-a21a-9a6fde498c3a/download/data_barrages_tensift_oct_2026.xlsx",
+      "octets": 1982632,
+      "sha256": "ff63f27e3b8e8b82073bdf424bf355754c694230c61d4db3b0d013e19a643c3d",
+      "telecharge_le": "2026-12-20T18:32:15+00:00",
+      "last_modified": "Wed, 04 Nov 2026 11:17:02 GMT"
+    },
+    {
+      "fichier": "data_barrages_tensift_nov_2026.xlsx",
+      "titre": "Data_Barrages_Tensift_Nov_2026.xlsx",
+      "annee": 2026,
+      "mois": 11,
+      "url": "https://data.gov.ma/data/dataset/0aff0dd1-3c7e-4e14-9cbf-18782902a6e4/resource/cb8d1d96-b3b6-4141-a8b5-c42e14a38304/download/data_barrages_tensift_nov_2026.xlsx",
+      "octets": 1980958,
+      "sha256": "88cc089d2b5f5319e27b5cc48d2e7e87364690237a5f011b338a9b373aa4f887",
+      "telecharge_le": "2026-12-20T18:32:24+00:00",
+      "last_modified": "Wed, 09 Dec 2026 12:49:18 GMT"
+    }
+  ]
+}

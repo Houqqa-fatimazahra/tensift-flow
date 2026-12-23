@@ -1,0 +1,38 @@
+.story-progress {
+  position: sticky;
+  top: var(--bar-height);
+  z-index: calc(var(--z-bar) - 1);
+  display: flex;
+  gap: 4px;
+  height: var(--progress-height);
+  align-items: center;
+  padding: 0 var(--gutter);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.story-progress__segment {
+  flex: 1;
+  height: 12px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Le trait visible fait 4 px ; la zone cliquable est plus haute pour le doigt */
+.story-progress__segment::before {
+  content: "";
+  display: block;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--color-line-strong);
+  transition: background var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+}
+
+.story-progress__segment:hover::before { background: var(--color-text-muted); }
+.story-progress__segment.is-read::before { background: color-mix(in srgb, var(--color-data) 55%, transparent); }
+.story-progress__segment.is-current::before {
+  background: var(--color-data);
+  box-shadow: 0 0 10px var(--color-data-glow);
+}

@@ -1,0 +1,252 @@
+[
+  {
+    "fichier": "data_barrages_tensift_aout_2026.xlsx",
+    "feuille": "Août_2026",
+    "mois": "2026-08",
+    "source_du_mois": "nom de la feuille + nom du fichier",
+    "mise_en_page": {
+      "cellule_jour": "A3",
+      "ligne_noms": 1,
+      "ligne_capacites": 2,
+      "ligne_libelles": 3,
+      "lignes_donnees": "4-34",
+      "barrages": [
+        {
+          "nom": "Yacoub El Mansour",
+          "reserve": "B",
+          "taux": "C"
+        },
+        {
+          "nom": "Lalla Takerkoust",
+          "reserve": "D",
+          "taux": "E"
+        },
+        {
+          "nom": "Sd Mohamed Ben Slimane El Jazouli",
+          "reserve": "F",
+          "taux": "G"
+        },
+        {
+          "nom": "Abou El Abess Sebti",
+          "reserve": "H",
+          "taux": "I"
+        },
+        {
+          "nom": "Bge My abdrhmane",
+          "reserve": "J",
+          "taux": "K"
+        }
+      ]
+    },
+    "jours": 31,
+    "releves": 155,
+    "decimales_max_taux": 14,
+    "anomalies": [],
+    "notes": [
+      "mois absent de l'en-tête : déduit du nom de la feuille ou du fichier"
+    ]
+  },
+  {
+    "fichier": "data_barrages_tensift_sept_2026.xlsx",
+    "feuille": "Sept_2026",
+    "mois": "2026-09",
+    "source_du_mois": "nom de la feuille + nom du fichier",
+    "mise_en_page": {
+      "cellule_jour": "A3",
+      "ligne_noms": 1,
+      "ligne_capacites": 2,
+      "ligne_libelles": 3,
+      "lignes_donnees": "4-33",
+      "barrages": [
+        {
+          "nom": "Yacoub El Mansour",
+          "reserve": "B",
+          "taux": "C"
+        },
+        {
+          "nom": "Lalla Takerkoust",
+          "reserve": "D",
+          "taux": "E"
+        },
+        {
+          "nom": "Sd Mohamed Ben Slimane El Jazouli",
+          "reserve": "F",
+          "taux": "G"
+        },
+        {
+          "nom": "Abou El Abess Sebti",
+          "reserve": "H",
+          "taux": "I"
+        },
+        {
+          "nom": "Bge My abdrhmane",
+          "reserve": "J",
+          "taux": "K"
+        }
+      ]
+    },
+    "jours": 30,
+    "releves": 150,
+    "decimales_max_taux": 15,
+    "anomalies": [],
+    "notes": [
+      "mois absent de l'en-tête : déduit du nom de la feuille ou du fichier"
+    ]
+  },
+  {
+    "fichier": "data_barrages_tensift_oct_2026.xlsx",
+    "feuille": "Oct_2026",
+    "mois": "2026-10",
+    "source_du_mois": "en-tête de la feuille + nom de la feuille + nom du fichier",
+    "mise_en_page": {
+      "cellule_jour": "A4",
+      "ligne_noms": 1,
+      "ligne_capacites": 3,
+      "ligne_libelles": 4,
+      "lignes_donnees": "5-35",
+      "barrages": [
+        {
+          "nom": "Yacoub El Mansour",
+          "reserve": "B",
+          "taux": "C"
+        },
+        {
+          "nom": "Lalla Takerkoust",
+          "reserve": "D",
+          "taux": "E"
+        },
+        {
+          "nom": "Sd Mohamed Ben Slimane El Jazouli",
+          "reserve": "F",
+          "taux": "G"
+        },
+        {
+          "nom": "Abou El Abess Sebti",
+          "reserve": "H",
+          "taux": "I"
+        },
+        {
+          "nom": "Bge My abdrhmane",
+          "reserve": "J",
+          "taux": "K"
+        }
+      ]
+    },
+    "jours": 31,
+    "releves": 155,
+    "decimales_max_taux": 2,
+    "anomalies": [],
+    "notes": []
+  },
+  {
+    "fichier": "data_barrages_tensift_nov_2026.xlsx",
+    "feuille": "Nov_2026",
+    "mois": "2026-11",
+    "source_du_mois": "en-tête de la feuille + nom de la feuille + nom du fichier",
+    "mise_en_page": {
+      "cellule_jour": "B5",
+      "ligne_noms": 2,
+      "ligne_capacites": 4,
+      "ligne_libelles": 5,
+      "lignes_donnees": "6-35",
+      "barrages": [
+        {
+          "nom": "Yacoub El Mansour",
+          "reserve": "C",
+          "taux": "D"
+        },
+        {
+          "nom": "Lalla Takerkoust",
+          "reserve": "E",
+          "taux": "F"
+        },
+        {
+          "nom": "Sd Mohamed Ben Slimane El Jazouli",
+          "reserve": "G",
+          "taux": "H"
+        },
+        {
+          "nom": "Abou El Abess Sebti",
+          "reserve": "I",
+          "taux": "J"
+        },
+        {
+          "nom": "Bge My abdrhmane",
+          "reserve": "K",
+          "taux": "L"
+        }
+      ]
+    },
+    "jours": 30,
+    "releves": 150,
+    "decimales_max_taux": 2,
+    "anomalies": [
+      {
+        "date": "2026-11-08",
+        "barrage_id": "yacoub-el-mansour",
+        "cellules": "C13:D13",
+        "valeurs_brutes": [
+          "47.175",
+          "82.11"
+        ],
+        "signalements": [
+          "reserve:nombre_stocke_en_texte",
+          "taux:nombre_stocke_en_texte"
+        ]
+      },
+      {
+        "date": "2026-11-08",
+        "barrage_id": "lalla-takerkoust",
+        "cellules": "E13:F13",
+        "valeurs_brutes": [
+          "29.874",
+          "58.78"
+        ],
+        "signalements": [
+          "reserve:nombre_stocke_en_texte",
+          "taux:nombre_stocke_en_texte"
+        ]
+      },
+      {
+        "date": "2026-11-08",
+        "barrage_id": "sidi-mohamed-ben-slimane-el-jazouli",
+        "cellules": "G13:H13",
+        "valeurs_brutes": [
+          "8.096",
+          "65.77"
+        ],
+        "signalements": [
+          "reserve:nombre_stocke_en_texte",
+          "taux:nombre_stocke_en_texte"
+        ]
+      },
+      {
+        "date": "2026-11-08",
+        "barrage_id": "abou-el-abbass-sebti",
+        "cellules": "I13:J13",
+        "valeurs_brutes": [
+          "18.596",
+          "83.13"
+        ],
+        "signalements": [
+          "reserve:nombre_stocke_en_texte",
+          "taux:nombre_stocke_en_texte"
+        ]
+      },
+      {
+        "date": "2026-11-08",
+        "barrage_id": "moulay-abderrahmane",
+        "cellules": "K13:L13",
+        "valeurs_brutes": [
+          "46.520",
+          "78.86"
+        ],
+        "signalements": [
+          "reserve:nombre_stocke_en_texte",
+          "taux:nombre_stocke_en_texte"
+        ]
+      }
+    ],
+    "notes": []
+  }
+]

@@ -1,0 +1,44 @@
+.sql-step__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.sql-step__title {
+  font-size: var(--text-lg);
+}
+
+.sql-step__summary {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.sql-step__points {
+  margin: var(--space-3) 0 0;
+  padding-left: 1.1em;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.sql-step__points li + li { margin-top: var(--space-1); }
+
+/* Avant → après, côte à côte sur grand écran */
+.sql-step__tables {
+  display: grid;
+  /* La table « avant » prend sa largeur naturelle, la table « après » le reste */
+  grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.sql-step__arrow {
+  align-self: center;
+  font-size: var(--text-lg);
+  color: var(--color-data);
+}
+
+@media (max-width: 900px) {
+  .sql-step__intro { grid-template-columns: 1fr; }
+  .sql-step__tables { grid-template-columns: minmax(0, 1fr); }
+  .sql-step__arrow { justify-self: center; transform: rotate(90deg); }
+}

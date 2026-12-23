@@ -1,0 +1,19 @@
+/* Les tuiles occupent toute la hauteur de leur cellule pour s'aligner */
+.console__tiles > li {
+  display: flex;
+}
+.console__tiles .ui-card {
+  width: 100%;
+  font: inherit;
+}
+
+/* Tuile sélectionnée : contour en couleur de donnée */
+.console__tiles .ui-card.is-selected {
+  border-color: var(--color-data);
+}
+
+/* Le détail reste visible pendant le défilement sur grand écran */
+.console__detail {
+  position: sticky;
+  top: calc(var(--bar-height) + var(--space-4));
+}

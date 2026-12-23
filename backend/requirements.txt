@@ -1,0 +1,13 @@
+# Traitement Big Data (PySpark 3.5 : Python 3.10 à 3.12 ; sous Windows 3.10 ou 3.11, bug SPARK-53759 ; Java 17 conseillé)
+pyspark==3.5.3
+# Spark MLlib (pyspark.ml) : NumPy est obligatoire ; setuptools fournit « distutils », retiré de Python 3.12
+# mais encore importé par pyspark.ml 3.5.
+numpy>=1.21,<3
+setuptools>=69
+
+# Lecture des fichiers Excel publiés sur data.gov.ma (mise en page détectée par tensift.ingestion)
+openpyxl==3.1.5
+
+# API
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
