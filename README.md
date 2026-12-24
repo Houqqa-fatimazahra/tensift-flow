@@ -51,7 +51,7 @@ tensift-flow/
 │   ├── results/             Exports JSON : vues Spark SQL (sql/) et résultats du flux (stream/)
 │   └── checkpoints/         Points de contrôle et état du streaming
 ├── notebooks/               Notebook commenté (livrable)
-└── livrables/               Rapport (Word, PDF) et présentation de soutenance (PowerPoint)
+└── livrables/               Rapport (PDF, sources LaTeX) et présentation de soutenance (PowerPoint)
 ```
 
 ## Prérequis
